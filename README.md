@@ -57,9 +57,13 @@ team-task-manager/
    ```
 4. **Setup environment**
    - Copy `backend/.env.example` to `backend/.env`
+   - Copy `frontend/.env.example` to `frontend/.env`
    - Update:
      - `MONGODB_URI`
      - `JWT_SECRET`
+     - `BACKEND_URL`
+     - `FRONTEND_URL` / `FRONTEND_URLS` (comma-separated for multiple origins)
+     - `REACT_APP_API_URL`
 5. **Run app**
    ```bash
    npm start

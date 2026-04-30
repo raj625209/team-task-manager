@@ -5,11 +5,25 @@ const connectDB = require("./config/db");
 
 
 dotenv.config();
-console.log(process.env.MONGODB_URI);
 connectDB();
 
 const app = express();
-app.use(cors());
+const allowedOrigins = (process.env.FRONTEND_URLS || process.env.FRONTEND_URL || "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS"));
+    },
+    credentials: true
+  })
+);
 app.use(express.json());
 
 app.get("/", (req, res) => res.json({ message: "Team Task Manager API running" }));
